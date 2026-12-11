@@ -41,12 +41,6 @@
             firstVisitCallbackFired = true;
         };
 
-        var isInsecureProtocolDisabled = function () {
-            var protocol = $location.protocol();
-
-            return protocol === 'https';
-        };
-
         var getLanguageNameFromAlias = function (alias) {
             for (var langName in ariaNgLanguages) {
                 if (!ariaNgLanguages.hasOwnProperty(langName)) {
@@ -204,7 +198,7 @@
         var initRpcSettingWithDefaultHostAndProtocol = function (setting) {
             setting.rpcHost = getDefaultRpcHost();
 
-            if (isInsecureProtocolDisabled()) {
+            if ($location.protocol() === 'https') {
                 setting.protocol = ariaNgConstants.defaultSecureProtocol;
             }
         };
@@ -343,9 +337,6 @@
             },
             getAllSessionOptions: function () {
                 return angular.copy(sessionSettings);
-            },
-            isInsecureProtocolDisabled: function () {
-                return isInsecureProtocolDisabled();
             },
             getLanguage: function () {
                 return getOption('language');
